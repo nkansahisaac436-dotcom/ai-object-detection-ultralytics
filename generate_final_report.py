@@ -939,6 +939,7 @@ def generate_report():
 
     add_h2("6.4 Cross-Platform Mobile Application (Android APK & iOS Expo Go)")
     add_p("To empower field mobility, a standalone mobile application was engineered using React Native and the Expo framework (SDK 58.0.0). The application was published and distributed via Expo Application Services (EAS) under project `@heaven_bound/ai-object-detection-mobile`.")
+    add_p("To facilitate immediate testing across any Android device without requiring local developer tools or the Expo Go testing harness, a standalone, signed Android Application Package (APK) was generated using EAS Cloud Build (Build ID: `20c2fcbb-9409-4eb4-a064-0dfd5cee767d`). The downloadable APK artifact is directly hosted on Expo's distribution infrastructure at: https://expo.dev/artifacts/eas/vg3OUrd94Y3aKTIoefTE_KXyeJyu-lamd-jKYJf88jI.apk.")
     add_p("Critical mobile engineering solutions implemented include:")
     add_p("1. Resolution of iOS Hermes FormData Limitation: In modern React Native on iOS (utilizing the Hermes JavaScript engine), standard `fetch` with `FormData` throws a fatal `Unsupported FormDataPart implementation` error when serializing `{ uri, name, type }` objects. This was resolved by capturing compressed base64 image strings directly upon camera or gallery selection using `expo-image-picker` (`quality: 0.75, base64: true`), and transmitting requests via standard, rock-solid JSON POST (`{ \"image\": base64, \"conf\": confidence }`).")
     add_p("2. Device Native Storage & Sharing: Leverages `expo-file-system/legacy` and `expo-sharing` to allow users to tap \"💾 Save / Share Result\", writing the annotated detection image to device cache and triggering the native iOS Share Sheet / Android Intent (enabling direct saving to Apple Photos / Camera Roll, WhatsApp, or Google Drive).")
@@ -1398,7 +1399,7 @@ async def predict(
         ["Live Web Application", "Vercel Cloud", "https://ai-object-detection-ultralytics.vercel.app", "Production web dashboard with live photo upload, webcam inference, and history."],
         ["Managed Inference API", "Google Cloud Run", "https://predict-6b003d4f0162c64931487434-dproatj77a-nw.a.run.app/predict", "Ultralytics managed cloud container running YOLO26n weights in London (UK)."],
         ["Mobile App Project", "Expo Cloud (EAS)", "https://expo.dev/accounts/heaven_bound/projects/ai-object-detection-mobile", "Expo EAS project dashboard with published cloud updates on branch 'main'."],
-        ["Mobile Standalone APK", "Expo EAS Build", "[TO BE FILLED BY STUDENT - APK DOWNLOAD URL]", "Direct link to downloadable Android APK installation package."],
+        ["Mobile Standalone APK", "Expo EAS Build", "https://expo.dev/artifacts/eas/vg3OUrd94Y3aKTIoefTE_KXyeJyu-lamd-jKYJf88jI.apk", "Direct link to downloadable Android APK installation package."],
         ["Primary Dataset Archive", "Google Drive", "[TO BE FILLED BY STUDENT - DRIVE FOLDER LINK]", "Cloud storage folder containing the complete 707 high-resolution image corpus."],
         ["Ultralytics Model Hub", "Ultralytics Platform", "https://hub.ultralytics.com", "Project workspace containing Run 1 ('isaacimage') and Run 2 ('v2-707imgs')."]
     ]
