@@ -4,12 +4,15 @@ import * as Sharing from "expo-sharing";
 import * as FileSystem from "expo-file-system/legacy";
 import { COLORS, SPACING, RADIUS } from "../styles/theme";
 
-export default function ImagePreview({ originalUri, annotatedUri, loading, onClear }) {
+export default function ImagePreview({
+  originalUri,
+  annotatedUri,
+  loading,
+  onClear,
+  onTakePhoto,
+  onChoosePhoto
+}) {
   const [activeTab, setActiveTab] = useState("annotated"); // 'annotated' or 'original'
-
-  if (!originalUri && !annotatedUri && !loading) {
-    return null;
-  }
 
   const displayedUri = activeTab === "annotated" && annotatedUri ? annotatedUri : originalUri;
 
@@ -32,6 +35,45 @@ export default function ImagePreview({ originalUri, annotatedUri, loading, onCle
       console.warn("Share error:", err);
     }
   };
+
+  // If no image is selected and not loading, show a centered AI Viewfinder card
+  if (!originalUri && !annotatedUri && !loading) {
+    return (
+      <View style={styles.card}>
+        <View style={styles.emptyWrapper}>
+          {/* High-tech targeting reticle corners */}
+          <View style={[styles.corner, styles.cornerTL]} />
+          <View style={[styles.corner, styles.cornerTR]} />
+          <View style={[styles.corner, styles.cornerBL]} />
+          <View style={[styles.corner, styles.cornerBR]} />
+
+          <View style={styles.cameraCircle}>
+            <Text style={styles.cameraIcon}>📸</Text>
+          </View>
+
+          <Text style={styles.emptyTitle}>AI Camera & YOLO Viewfinder</Text>
+          <Text style={styles.emptySubtext}>
+            Capture a live photo or choose an image from your gallery to detect Isaac
+          </Text>
+
+          {(onTakePhoto || onChoosePhoto) && (
+            <View style={styles.emptyActionRow}>
+              {onTakePhoto && (
+                <TouchableOpacity style={styles.emptyBtnPrimary} onPress={onTakePhoto}>
+                  <Text style={styles.emptyBtnText}>📷 Open Camera</Text>
+                </TouchableOpacity>
+              )}
+              {onChoosePhoto && (
+                <TouchableOpacity style={styles.emptyBtnSecondary} onPress={onChoosePhoto}>
+                  <Text style={styles.emptyBtnText}>🖼️ Choose Photo</Text>
+                </TouchableOpacity>
+              )}
+            </View>
+          )}
+        </View>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.card}>
@@ -195,5 +237,97 @@ const styles = StyleSheet.create({
   btnClearText: {
     fontSize: 12,
     color: COLORS.textMuted,
+  },
+  // Empty State Viewfinder Styles
+  emptyWrapper: {
+    paddingVertical: SPACING.xl,
+    paddingHorizontal: SPACING.md,
+    alignItems: "center",
+    justifyContent: "center",
+    position: "relative",
+    backgroundColor: "rgba(15, 23, 42, 0.6)",
+  },
+  corner: {
+    position: "absolute",
+    width: 22,
+    height: 22,
+    borderColor: COLORS.accent,
+  },
+  cornerTL: {
+    top: 14,
+    left: 14,
+    borderTopWidth: 3,
+    borderLeftWidth: 3,
+  },
+  cornerTR: {
+    top: 14,
+    right: 14,
+    borderTopWidth: 3,
+    borderRightWidth: 3,
+  },
+  cornerBL: {
+    bottom: 14,
+    left: 14,
+    borderBottomWidth: 3,
+    borderLeftWidth: 3,
+  },
+  cornerBR: {
+    bottom: 14,
+    right: 14,
+    borderBottomWidth: 3,
+    borderRightWidth: 3,
+  },
+  cameraCircle: {
+    width: 68,
+    height: 68,
+    borderRadius: RADIUS.full,
+    backgroundColor: "rgba(79, 70, 229, 0.15)",
+    borderWidth: 2,
+    borderColor: COLORS.primaryLight,
+    alignItems: "center",
+    justifyContent: "center",
+    marginBottom: SPACING.md,
+  },
+  cameraIcon: {
+    fontSize: 32,
+  },
+  emptyTitle: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: COLORS.text,
+    textAlign: "center",
+    marginBottom: 4,
+  },
+  emptySubtext: {
+    fontSize: 12,
+    color: COLORS.textSecondary,
+    textAlign: "center",
+    maxWidth: 280,
+    lineHeight: 18,
+    marginBottom: SPACING.md,
+  },
+  emptyActionRow: {
+    flexDirection: "row",
+    gap: SPACING.sm,
+    marginTop: SPACING.xs,
+  },
+  emptyBtnPrimary: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderRadius: RADIUS.sm,
+  },
+  emptyBtnSecondary: {
+    backgroundColor: COLORS.surfaceLight,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderRadius: RADIUS.sm,
+  },
+  emptyBtnText: {
+    fontSize: 13,
+    fontWeight: "600",
+    color: COLORS.text,
   },
 });

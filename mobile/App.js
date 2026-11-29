@@ -7,7 +7,9 @@ import {
   TouchableOpacity,
   SafeAreaView,
   Alert,
-  RefreshControl
+  RefreshControl,
+  Platform,
+  StatusBar as RNStatusBar
 } from "react-native";
 import { StatusBar } from "expo-status-bar";
 import * as ImagePicker from "expo-image-picker";
@@ -255,12 +257,14 @@ export default function App() {
           onConfidenceChange={setConfidence}
         />
 
-        {/* Image Preview & Results */}
+        {/* Image Preview, Viewfinder & Results */}
         <ImagePreview
           originalUri={selectedImageUri}
           annotatedUri={annotatedImageUri}
           loading={loading}
           onClear={handleClear}
+          onTakePhoto={handleTakePhoto}
+          onChoosePhoto={handleChoosePhoto}
         />
 
         {/* Run Prediction Button */}
@@ -302,13 +306,17 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     backgroundColor: COLORS.background,
+    paddingTop: Platform.OS === "android" ? (RNStatusBar.currentHeight || 28) : 0,
   },
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
   },
   contentContainer: {
+    flexGrow: 1,
+    justifyContent: "center",
     paddingBottom: SPACING.xl,
+    paddingTop: SPACING.xs,
   },
   errorBanner: {
     flexDirection: "row",
